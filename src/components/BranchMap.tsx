@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -131,6 +131,7 @@ function MapInner({ campaign, chapterId, picks = {}, onPick, className }: Props)
   const [nodes, setNodes] = useState<FlowNode[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
   const [chapterFilter, setChapterFilter] = useState<number | null>(chapterId ?? null);
+  const fitAfterLayout = useRef(true);
   const [focusMission, setFocusMission] = useState<string | null>(null);
   const [selected, setSelected] = useState<{ decisionId: string; optionId: string } | null>(null);
 
@@ -218,6 +219,10 @@ function MapInner({ campaign, chapterId, picks = {}, onPick, className }: Props)
         const pos = new Map((res.children ?? []).map((c) => [c.id, { x: c.x ?? 0, y: c.y ?? 0 }]));
         setNodes(rawNodes.map((n) => ({ ...n, position: pos.get(n.id) ?? { x: 0, y: 0 } })));
         setEdges(rawEdges);
+        if (fitAfterLayout.current) {
+          fitAfterLayout.current = false;
+          setTimeout(() => fitView({ duration: 500, padding: 0.15 }), 60);
+        }
       })
       .catch(() => {
         if (!alive) return;
@@ -229,12 +234,11 @@ function MapInner({ campaign, chapterId, picks = {}, onPick, className }: Props)
     };
   }, [rawNodes, rawEdges]);
 
+  // Re-fit after the chapter filter changes: elk layout is async, so the fit
+  // runs in the layout resolution above (fitAfterLayout) once positions land.
   useEffect(() => {
-    const t = setTimeout(() => {
-      fitView({ duration: 500, padding: 0.15 });
-    }, 80);
-    return () => clearTimeout(t);
-  }, [effectiveChapter, fitView]);
+    fitAfterLayout.current = true;
+  }, [effectiveChapter]);
 
   function focusOnMission(missionId: string) {
     const node = getNode(missionId);
