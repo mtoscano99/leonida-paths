@@ -14,7 +14,7 @@ export const getCampaign = cache(async (): Promise<Campaign> => {
     const { createClient } = await import("@supabase/supabase-js");
     const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
     const [chapters, missions, flags, decisions, options, effects, unlocks, endings, conditions] = await Promise.all([
-      sb.from("chapters").select("*").eq("status", "approved").order("number"),
+      sb.from("chapters").select("*").order("number"), // chapters não tem coluna status
       sb.from("missions").select("*").eq("status", "approved").order("order_index"),
       sb.from("flags").select("*"),
       sb.from("decisions").select("*").eq("status", "approved").order("order_index"),
