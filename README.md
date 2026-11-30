@@ -55,3 +55,6 @@ relação Jason & Lucia, Family Savings (BuckMe) e perfil criminal de cada um.
 
 Vercel (free): importe o repositório e faça deploy. Defina
 `NEXT_PUBLIC_SITE_URL` e, quando houver, as chaves do Supabase.
+
+
+Deploy: Vercel (branch main).
