@@ -1,0 +1,206 @@
+{
+  "common": {
+    "siteName": "Leonida Paths",
+    "tagline": "Every GTA 6 choice, mapped",
+    "fanDisclaimer": "Leonida Paths is a fan project, not affiliated with Rockstar Games or Take-Two Interactive. GTA and Grand Theft Auto are trademarks of their respective owners.",
+    "search": "Search",
+    "searchPlaceholder": "Search mission, chapter, ending...",
+    "loading": "Loading...",
+    "back": "Back",
+    "chapter": "Chapter {n}",
+    "mission": "Mission",
+    "optional": "Optional",
+    "impact": "Ending impact",
+    "confirmed": "Confirmed",
+    "community": "Community",
+    "unverified": "Unverified",
+    "adSlot": "Ad space",
+    "giver": "Given by",
+    "location": "Location",
+    "characters": {
+      "jason": "Jason",
+      "lucia": "Lucia",
+      "both": "Both"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "chapters": "Chapters",
+    "map": "Map",
+    "endings": "Endings",
+    "simulator": "Simulator",
+    "compare": "Compare",
+    "community": "Community",
+    "signIn": "Sign in",
+    "profile": "Profile",
+    "admin": "Admin"
+  },
+  "home": {
+    "heroTitle": "Where does every choice lead?",
+    "heroSubtitle": "The full decision tree of the GTA 6 campaign: missions, choices, consequences and endings. See what would have happened without replaying everything.",
+    "ctaSimulator": "What will my ending be?",
+    "ctaMap": "Explore the map",
+    "ctaChapters": "Browse chapters",
+    "statsMissions": "missions mapped",
+    "statsDecisions": "decisions",
+    "statsEndings": "endings",
+    "howTitle": "How it works",
+    "how1Title": "Browse the campaign",
+    "how1Body": "Chapter by chapter, see every decision point and where each option leads.",
+    "how2Title": "Mark your choices",
+    "how2Body": "In the simulator, mark what you picked in each mission.",
+    "how3Title": "See your ending",
+    "how3Body": "The engine computes the hidden variables and predicts your outcome.",
+    "communityTitle": "Built by the community",
+    "communityBody": "Saw a branch that isn't here? Submit it with video proof and the community votes.",
+    "ctaCommunity": "See the community"
+  },
+  "chapters": {
+    "title": "Chapters",
+    "subtitle": "The campaign in five acts"
+  },
+  "chapter": {
+    "missions": "Missions",
+    "openMap": "Open chapter map"
+  },
+  "mission": {
+    "decisions": "Decisions in this mission",
+    "consequence": "Right away",
+    "longTerm": "Later on",
+    "effects": "Hidden effects",
+    "unlocks": "Unlocks",
+    "locks": "Locks",
+    "alters": "Alters",
+    "watch": "Watch on YouTube",
+    "pickRate": "{rate}% of the community picked this"
+  },
+  "endings": {
+    "title": "Endings",
+    "subtitle": "Every known outcome",
+    "canon": "Canon",
+    "conditions": "Requirements",
+    "rarity": "Rarity: {rarity}% of players"
+  },
+  "simulator": {
+    "title": "What will my ending be?",
+    "subtitle": "Mark what you picked in each mission. Nothing leaves your device until you create an account.",
+    "reset": "Start over",
+    "yourEnding": "Your predicted ending",
+    "nearMiss": "No ending fully matches yet — this is the closest",
+    "progress": "{done} of {total} decisions",
+    "flagState": "Hidden variables",
+    "lockedMission": "Locked by your choices",
+    "unlockedMission": "Unlocked by your choices",
+    "saveHint": "Sign in to save this run and compare with others.",
+    "spoilerWarn": "Chapter {n} — beyond your spoiler filter",
+    "showAnyway": "Show anyway",
+    "pathLit": "Path lit"
+  },
+  "compare": {
+    "title": "Compare paths",
+    "subtitle": "Two endings side by side: what each one takes and where your choices put you.",
+    "endingA": "Ending A",
+    "endingB": "Ending B",
+    "youMeet": "You meet",
+    "youMiss": "Missing",
+    "noPicks": "Mark choices in the simulator to see where you stand."
+  },
+  "spoilers": {
+    "title": "Spoiler filter",
+    "body": "How far have you played? Content beyond that stays hidden.",
+    "chapterN": "Chapter {n}",
+    "hidden": "Spoiler content",
+    "hiddenBody": "This is from chapter {n}, beyond your filter (chapter {cur}).",
+    "reveal": "Reveal"
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Branches submitted by players",
+    "submit": "Submit a branch",
+    "pending": "Under vote",
+    "approved": "Approved",
+    "score": "Score",
+    "evidence": "Evidence",
+    "empty": "No submissions yet. Be the first!",
+    "needAccount": "Sign in to submit and vote.",
+    "votes": "votes"
+  },
+  "submit": {
+    "title": "Submit a branch",
+    "type": "Submission type",
+    "types": {
+      "new_mission": "New mission",
+      "new_decision": "New decision",
+      "new_option": "New option",
+      "correction": "Correction",
+      "new_ending": "New ending"
+    },
+    "titleField": "Title",
+    "body": "Describe what happens",
+    "evidence": "Evidence link (video or screenshot)",
+    "evidenceHint": "Required: YouTube with timestamp or a screenshot.",
+    "license": "I declare the media I submit is mine or that I am licensed to publish it here.",
+    "send": "Send for voting",
+    "sent": "Submitted! The community votes and moderation reviews.",
+    "configNeeded": "Online submissions go live once the database is connected."
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInBody": "Save runs, vote and earn achievements.",
+    "google": "Sign in with Google",
+    "discord": "Sign in with Discord",
+    "email": "Magic link by e-mail",
+    "emailPlaceholder": "you@email.com",
+    "emailSent": "Link sent! Check your inbox.",
+    "send": "Send link",
+    "configNeeded": "Sign-in goes live once the database is connected.",
+    "signOut": "Sign out"
+  },
+  "profile": {
+    "title": "Profile",
+    "runs": "My runs",
+    "achievements": "Achievements",
+    "xp": "XP",
+    "reputation": "Reputation",
+    "noRuns": "No saved runs yet.",
+    "publicRun": "Public",
+    "privateRun": "Private"
+  },
+  "admin": {
+    "title": "Admin panel",
+    "submissions": "Moderation queue",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reports": "Reports",
+    "users": "Users",
+    "configNeeded": "The panel goes live once the database is connected.",
+    "forbidden": "Moderators only."
+  },
+  "searchPage": {
+    "title": "Search",
+    "results": "{count} result(s)",
+    "none": "Nothing found.",
+    "missions": "Missions",
+    "endings": "Endings",
+    "chapters": "Chapters"
+  },
+  "cookies": {
+    "body": "We use cookies to save your progress and preferences. Analytics only with your OK.",
+    "accept": "Accept",
+    "reject": "Essentials only"
+  },
+  "terms": {
+    "title": "Terms of Use"
+  },
+  "privacy": {
+    "title": "Privacy Policy"
+  },
+  "achievements": {
+    "unlocked": "PATH UNLOCKED"
+  },
+  "footer": {
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "madeBy": "Made by fans, for fans."
+  }
+}

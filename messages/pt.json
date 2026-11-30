@@ -1,0 +1,206 @@
+{
+  "common": {
+    "siteName": "Leonida Paths",
+    "tagline": "Todas as escolhas do GTA 6, mapeadas",
+    "fanDisclaimer": "Leonida Paths é um projeto de fãs, sem afiliação com a Rockstar Games ou a Take-Two Interactive. GTA e Grand Theft Auto são marcas de seus respectivos donos.",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar missão, capítulo, final...",
+    "loading": "Carregando...",
+    "back": "Voltar",
+    "chapter": "Capítulo {n}",
+    "mission": "Missão",
+    "optional": "Opcional",
+    "impact": "Impacto no final",
+    "confirmed": "Confirmado",
+    "community": "Comunidade",
+    "unverified": "Não verificado",
+    "adSlot": "Espaço de anúncio",
+    "giver": "Quem passa",
+    "location": "Local",
+    "characters": {
+      "jason": "Jason",
+      "lucia": "Lucia",
+      "both": "Ambos"
+    }
+  },
+  "nav": {
+    "home": "Início",
+    "chapters": "Capítulos",
+    "map": "Mapa",
+    "endings": "Finais",
+    "simulator": "Simulador",
+    "compare": "Comparar",
+    "community": "Comunidade",
+    "signIn": "Entrar",
+    "profile": "Perfil",
+    "admin": "Admin"
+  },
+  "home": {
+    "heroTitle": "Para onde leva cada escolha?",
+    "heroSubtitle": "A árvore completa de decisões da campanha do GTA 6: missões, escolhas, consequências e finais. Descubra o que teria acontecido sem rejogar tudo.",
+    "ctaSimulator": "Qual vai ser o meu final?",
+    "ctaMap": "Explorar o mapa",
+    "ctaChapters": "Ver capítulos",
+    "statsMissions": "missões mapeadas",
+    "statsDecisions": "decisões",
+    "statsEndings": "finais",
+    "howTitle": "Como funciona",
+    "how1Title": "Navegue a campanha",
+    "how1Body": "Capítulo por capítulo, veja cada ponto de decisão e para onde cada opção leva.",
+    "how2Title": "Marque suas escolhas",
+    "how2Body": "No simulador, marque o que você escolheu em cada missão.",
+    "how3Title": "Veja seu final",
+    "how3Body": "O motor calcula as variáveis ocultas e prevê o seu desfecho.",
+    "communityTitle": "Feito pela comunidade",
+    "communityBody": "Viu uma ramificação que não está aqui? Envie com prova em vídeo e a comunidade vota.",
+    "ctaCommunity": "Ver a comunidade"
+  },
+  "chapters": {
+    "title": "Capítulos",
+    "subtitle": "A campanha em cinco atos"
+  },
+  "chapter": {
+    "missions": "Missões",
+    "openMap": "Abrir mapa do capítulo"
+  },
+  "mission": {
+    "decisions": "Decisões desta missão",
+    "consequence": "Na hora",
+    "longTerm": "Depois",
+    "effects": "Efeitos ocultos",
+    "unlocks": "Desbloqueia",
+    "locks": "Bloqueia",
+    "alters": "Altera",
+    "watch": "Ver no YouTube",
+    "pickRate": "{rate}% da comunidade escolheu isto"
+  },
+  "endings": {
+    "title": "Finais",
+    "subtitle": "Todos os desfechos conhecidos",
+    "canon": "Canônico",
+    "conditions": "Condições",
+    "rarity": "Raridade: {rarity}% dos jogadores"
+  },
+  "simulator": {
+    "title": "Qual vai ser o meu final?",
+    "subtitle": "Marque o que você escolheu em cada missão. Nada é salvo fora do seu aparelho até você criar uma conta.",
+    "reset": "Recomeçar",
+    "yourEnding": "Seu final previsto",
+    "nearMiss": "Nenhum final fecha ainda — este é o mais próximo",
+    "progress": "{done} de {total} decisões",
+    "flagState": "Variáveis ocultas",
+    "lockedMission": "Bloqueada pelas suas escolhas",
+    "unlockedMission": "Desbloqueada pelas suas escolhas",
+    "saveHint": "Entre para salvar esta campanha e comparar com outras.",
+    "spoilerWarn": "Capítulo {n} — além do seu filtro de spoiler",
+    "showAnyway": "Mostrar mesmo assim",
+    "pathLit": "Caminho aceso"
+  },
+  "compare": {
+    "title": "Comparar caminhos",
+    "subtitle": "Dois finais lado a lado: o que cada um exige e onde suas escolhas te colocam.",
+    "endingA": "Final A",
+    "endingB": "Final B",
+    "youMeet": "Você cumpre",
+    "youMiss": "Falta",
+    "noPicks": "Marque escolhas no simulador para ver onde você está."
+  },
+  "spoilers": {
+    "title": "Filtro de spoilers",
+    "body": "Até qual capítulo você já jogou? Conteúdo além disso fica escondido.",
+    "chapterN": "Capítulo {n}",
+    "hidden": "Conteúdo de spoiler",
+    "hiddenBody": "Isto é do capítulo {n}, além do seu filtro (capítulo {cur}).",
+    "reveal": "Revelar"
+  },
+  "community": {
+    "title": "Comunidade",
+    "subtitle": "Ramificações enviadas pelos jogadores",
+    "submit": "Enviar ramificação",
+    "pending": "Em votação",
+    "approved": "Aprovadas",
+    "score": "Pontos",
+    "evidence": "Prova",
+    "empty": "Nenhum envio ainda. Seja o primeiro!",
+    "needAccount": "Entre para enviar e votar.",
+    "votes": "votos"
+  },
+  "submit": {
+    "title": "Enviar ramificação",
+    "type": "Tipo de envio",
+    "types": {
+      "new_mission": "Nova missão",
+      "new_decision": "Nova decisão",
+      "new_option": "Nova opção",
+      "correction": "Correção",
+      "new_ending": "Novo final"
+    },
+    "titleField": "Título",
+    "body": "Descreva o que acontece",
+    "evidence": "Link da prova (vídeo ou print)",
+    "evidenceHint": "Obrigatório: YouTube com timestamp ou print.",
+    "license": "Declaro que a mídia enviada é minha ou tenho licença para publicá-la aqui.",
+    "send": "Enviar para votação",
+    "sent": "Enviado! A comunidade vota e a moderação revisa.",
+    "configNeeded": "Os envios online ligam quando o banco for conectado."
+  },
+  "auth": {
+    "signInTitle": "Entrar",
+    "signInBody": "Salve campanhas, vote e ganhe conquistas.",
+    "google": "Entrar com Google",
+    "discord": "Entrar com Discord",
+    "email": "Link mágico por e-mail",
+    "emailPlaceholder": "voce@email.com",
+    "emailSent": "Link enviado! Confira seu e-mail.",
+    "send": "Enviar link",
+    "configNeeded": "O login liga quando o banco for conectado.",
+    "signOut": "Sair"
+  },
+  "profile": {
+    "title": "Perfil",
+    "runs": "Minhas campanhas",
+    "achievements": "Conquistas",
+    "xp": "XP",
+    "reputation": "Reputação",
+    "noRuns": "Nenhuma campanha salva ainda.",
+    "publicRun": "Pública",
+    "privateRun": "Privada"
+  },
+  "admin": {
+    "title": "Painel admin",
+    "submissions": "Fila de moderação",
+    "approve": "Aprovar",
+    "reject": "Rejeitar",
+    "reports": "Denúncias",
+    "users": "Usuários",
+    "configNeeded": "O painel liga quando o banco for conectado.",
+    "forbidden": "Área restrita a moderadores."
+  },
+  "searchPage": {
+    "title": "Busca",
+    "results": "{count} resultado(s)",
+    "none": "Nada encontrado.",
+    "missions": "Missões",
+    "endings": "Finais",
+    "chapters": "Capítulos"
+  },
+  "cookies": {
+    "body": "Usamos cookies para salvar seu progresso e preferências. Analíticos só com seu OK.",
+    "accept": "Aceitar",
+    "reject": "Só essenciais"
+  },
+  "terms": {
+    "title": "Termos de Uso"
+  },
+  "privacy": {
+    "title": "Política de Privacidade"
+  },
+  "achievements": {
+    "unlocked": "CAMINHO DESBLOQUEADO"
+  },
+  "footer": {
+    "terms": "Termos",
+    "privacy": "Privacidade",
+    "madeBy": "Feito por fãs, para fãs."
+  }
+}
