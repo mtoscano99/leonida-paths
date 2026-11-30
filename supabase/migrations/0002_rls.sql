@@ -121,7 +121,7 @@ set search_path = public
 as $$
 begin
   insert into public.profiles (id, username)
-  values (new.id, lower(regexp_replace(split_part(new.email, '@', 1), '[^a-z0-9_]', '_', 'g')) || '_' || substr(new.id::text, 1, 4))
+  values (new.id, left(lower(regexp_replace(split_part(new.email, '@', 1), '[^a-z0-9_]', '_', 'g')), 14) || '_' || substr(new.id::text, 1, 4))
   on conflict (id) do nothing;
   return new;
 end;
