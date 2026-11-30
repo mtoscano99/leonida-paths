@@ -20,11 +20,6 @@ export default function SignInForm() {
     );
   }
 
-  const oauth = async (provider: "google" | "discord") => {
-    const sb = getSupabaseBrowser();
-    if (!sb) return;
-    await sb.auth.signInWithOAuth({ provider, options: { redirectTo: `${location.origin}/auth/callback` } });
-  };
 
   const magic = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,10 +34,7 @@ export default function SignInForm() {
     <div className="rounded-xl border border-surface-2 bg-surface p-6">
       <h1 className="font-title text-2xl text-center">{t("signInTitle")}</h1>
       <p className="mt-2 text-center text-sm text-text-muted">{t("signInBody")}</p>
-      <div className="mt-6 space-y-3">
-        <button onClick={() => oauth("google")} className="btn-neon min-h-11 w-full rounded-xl px-4 py-3 text-neon-pink">{t("google")}</button>
-        <button onClick={() => oauth("discord")} className="btn-neon-cyan min-h-11 w-full rounded-xl px-4 py-3 text-neon-cyan">{t("discord")}</button>
-      </div>
+      {/* OAuth (google/discord) volta quando os providers forem configurados no Supabase */}
       <div className="my-5 border-t border-surface-2" />
       {sent ? (
         <p className="rounded-lg border border-palm-green/60 p-3 text-center text-sm text-palm-green">{t("emailSent")}</p>
