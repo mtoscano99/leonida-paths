@@ -2,6 +2,11 @@
 create extension if not exists unaccent;
 create extension if not exists pg_trgm;
 
+-- unaccent é STABLE; wrapper IMMUTABLE para uso em coluna gerada
+-- (dicionário padrão é estável na prática; padrão recomendado pela Supabase)
+create or replace function public.f_unaccent(text) returns text
+language sql immutable strict parallel safe as $$ select public.unaccent($1) $$;
+
 -- Tipos
 create type character_t as enum ('jason','lucia','both');
 create type status_t as enum ('draft','pending','approved','rejected');
@@ -31,7 +36,7 @@ create table chapters (
 );
 
 create table missions (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   chapter_id int references chapters not null,
   order_index int not null,
   slug text unique not null,
@@ -45,7 +50,7 @@ create table missions (
   status status_t default 'approved',
   confidence confidence_t default 'unverified',
   search tsvector generated always as (
-    to_tsvector('simple', unaccent(coalesce(title_pt,'')||' '||coalesce(title_en,'')||' '||coalesce(summary_pt,'')))
+    to_tsvector('simple', public.f_unaccent(coalesce(title_pt,'')||' '||coalesce(title_en,'')||' '||coalesce(summary_pt,'')))
   ) stored,
   created_at timestamptz default now(),
   unique (chapter_id, order_index)
@@ -63,8 +68,8 @@ create table flags (
 
 -- Ponto de decisão dentro de uma missão
 create table decisions (
-  id uuid primary key default gen_random_uuid(),
-  mission_id uuid references missions on delete cascade not null,
+  id text primary key,
+  mission_id text references missions on delete cascade not null,
   order_index int not null,
   prompt_pt text not null, prompt_en text not null,
   kind text not null check (kind in ('dialogue','action','approach','timed','hidden')),
@@ -74,8 +79,8 @@ create table decisions (
 );
 
 create table options (
-  id uuid primary key default gen_random_uuid(),
-  decision_id uuid references decisions on delete cascade not null,
+  id text primary key,
+  decision_id text references decisions on delete cascade not null,
   label_pt text not null, label_en text not null,
   consequence_pt text, consequence_en text,  -- o que acontece na hora
   long_term_pt text, long_term_en text,      -- o que muda depois
@@ -87,15 +92,15 @@ create table options (
 
 -- Efeitos de cada opção
 create table option_effects (
-  option_id uuid references options on delete cascade,
+  option_id text references options on delete cascade,
   flag_key text references flags,
   delta int not null,                        -- score: soma; boolean: 1 = true, 0 = false
   primary key (option_id, flag_key)
 );
 
 create table option_unlocks (                -- liga escolha a missão desbloqueada/bloqueada
-  option_id uuid references options on delete cascade,
-  mission_id uuid references missions on delete cascade,
+  option_id text references options on delete cascade,
+  mission_id text references missions on delete cascade,
   effect text not null check (effect in ('unlocks','locks','alters')),
   note_pt text, note_en text,
   primary key (option_id, mission_id)
@@ -103,7 +108,7 @@ create table option_unlocks (                -- liga escolha a missão desbloque
 
 -- Finais
 create table endings (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   slug text unique not null,
   title_pt text not null, title_en text not null,
   description_pt text, description_en text,
@@ -116,7 +121,7 @@ create table endings (
 
 create table ending_conditions (
   id serial primary key,
-  ending_id uuid references endings on delete cascade,
+  ending_id text references endings on delete cascade,
   flag_key text references flags,
   op text not null check (op in ('>=','<=','=','>','<')),
   value int not null
@@ -129,15 +134,15 @@ create table runs (
   name text not null default 'Minha campanha',
   is_public boolean default false,
   share_slug text unique default substr(md5(random()::text),1,8),
-  predicted_ending uuid references endings,
+  predicted_ending text references endings,
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
 
 create table run_picks (
   run_id uuid references runs on delete cascade,
-  decision_id uuid references decisions on delete cascade,
-  option_id uuid references options on delete cascade not null,
+  decision_id text references decisions on delete cascade,
+  option_id text references options on delete cascade not null,
   picked_at timestamptz default now(),
   primary key (run_id, decision_id)
 );
@@ -147,7 +152,7 @@ create table submissions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references profiles not null,
   type text not null check (type in ('new_mission','new_decision','new_option','correction','new_ending')),
-  target_id uuid,                            -- registro corrigido, se houver
+  target_id text,                            -- registro corrigido, se houver
   payload jsonb not null,                    -- validado por Zod
   evidence_url text not null,                -- vídeo/print obrigatório
   status status_t default 'pending',
@@ -168,7 +173,7 @@ create table comments (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references profiles on delete cascade not null,
   target_type text not null check (target_type in ('mission','decision','option','ending')),
-  target_id uuid not null,
+  target_id text not null,
   body text not null check (char_length(body) between 1 and 1000),
   has_spoiler boolean default false,
   parent_id uuid references comments on delete cascade,
@@ -179,7 +184,7 @@ create table comments (
 create table reports (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references profiles,
-  target_type text not null, target_id uuid not null,
+  target_type text not null, target_id text not null,
   reason text not null,
   resolved boolean default false,
   created_at timestamptz default now()
