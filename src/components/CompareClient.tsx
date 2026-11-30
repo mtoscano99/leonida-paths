@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Campaign, CondOp, Ending } from "@/lib/data/types";
 import { applyPicks } from "@/lib/engine/endings";
 import { useSimulator } from "@/lib/store/simulator";
+import { Check, X } from "lucide-react";
 
 function cmp(a: number, op: CondOp, b: number) {
   switch (op) {
@@ -49,7 +50,7 @@ export default function CompareClient({ campaign }: { campaign: Campaign }) {
               return (
                 <li key={i} className={`rounded-lg border px-3 py-2 text-sm ${hasPicks ? (met ? "border-palm-green/60 text-palm-green" : "border-danger/60 text-danger") : "border-surface-2 text-text-muted"}`}>
                   <span>{flag ? (pt ? flag.labelPt : flag.labelEn) : c.flagKey} {c.op} {c.value}</span>
-                  {hasPicks ? <span className="float-right font-hud">{met ? `✔ ${t("youMeet")}` : `✘ ${t("youMiss")} (${current})`}</span> : null}
+                  {hasPicks ? <span className="float-right font-hud">{met ? <span className="inline-flex items-center gap-1"><Check size={14} />{t("youMeet")}</span> : <span className="inline-flex items-center gap-1"><X size={14} />{t("youMiss")} ({current})</span>}</span> : null}
                 </li>
               );
             })}

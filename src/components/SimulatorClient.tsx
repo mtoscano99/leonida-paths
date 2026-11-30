@@ -9,6 +9,7 @@ import PhoneFrame from "./PhoneFrame";
 import WantedStars from "./WantedStars";
 import AchievementToast from "./AchievementToast";
 import CharacterBadge from "./CharacterBadge";
+import { Check } from "lucide-react";
 
 export default function SimulatorClient({ campaign }: { campaign: Campaign }) {
   const locale = useLocale();
@@ -98,7 +99,7 @@ export default function SimulatorClient({ campaign }: { campaign: Campaign }) {
                                       aria-pressed={picked}
                                       className={`min-h-11 rounded-lg border px-3 py-2 text-left text-sm transition-all ${picked ? "border-palm-green bg-palm-green/10 text-palm-green shadow-[0_0_12px_rgba(46,229,157,.35)]" : "border-surface-2 text-text-muted hover:border-neon-pink hover:text-text"}`}
                                     >
-                                      {picked ? "✔ " : ""}{pt ? o.labelPt : o.labelEn}
+                                      {picked ? <Check size={14} className="mr-1 inline text-palm-green" aria-hidden /> : null}{pt ? o.labelPt : o.labelEn}
                                     </button>
                                   );
                                 })}

@@ -6,6 +6,7 @@ import SignOutButton from "@/components/SignOutButton";
 import { getSupabaseServer } from "@/lib/supabase/server";
 import { campaign as seed } from "@/lib/data/seed";
 import { predictEnding } from "@/lib/engine/endings";
+import { Trophy } from "lucide-react";
 
 export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -64,7 +65,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           <h2 className="mt-8 font-hud text-xl text-sunset-yellow">{t("achievements")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {achievements.map((a) => (
-              <span key={a.achievement_key} className="rounded-full border border-sunset-yellow px-3 py-1 text-sm text-sunset-yellow">🏆 {a.achievement_key}</span>
+              <span key={a.achievement_key} className="rounded-full border border-sunset-yellow px-3 py-1 text-sm text-sunset-yellow"><Trophy size={14} className="inline" aria-hidden /> {a.achievement_key}</span>
             ))}
           </div>
         </>

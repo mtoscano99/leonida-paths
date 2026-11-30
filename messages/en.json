@@ -202,5 +202,12 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "madeBy": "Made by fans, for fans."
+  },
+  "mapPage": {
+    "title": "Branch map",
+    "subtitle": "The whole campaign in one map: every mission, every documented choice and what it changes — right away and down the line.",
+    "step1": "Click a mission to center it and see its choices.",
+    "step2": "Click a choice to see the immediate consequence, what changes later, the source and the confidence level.",
+    "step3": "Your selection also feeds the simulator: the map shows the path you marked."
   }
 }

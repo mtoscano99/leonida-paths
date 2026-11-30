@@ -1,6 +1,7 @@
 "use client";
 import { Link, usePathname } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
+import { Search } from "lucide-react";
 import { useSimulator } from "@/lib/store/simulator";
 import { campaign } from "@/lib/data/seed";
 import { campaignProgress } from "@/lib/engine/endings";
@@ -39,8 +40,8 @@ export default function Header() {
           ))}
         </nav>
         <div className="order-2 ml-auto flex items-center gap-3 md:order-3">
-          <Link href="/busca" className="text-text-muted hover:text-neon-cyan" aria-label={tc("search")}>🔍</Link>
-          <Link href={locale === "pt" ? "/en" + (pathname === "/" ? "" : pathname) : "/pt" + (pathname === "/" ? "" : pathname)} locale={locale === "pt" ? "en" : "pt"}
+          <Link href="/busca" className="text-text-muted hover:text-neon-cyan" aria-label={tc("search")}><Search size={18} aria-hidden /></Link>
+          <Link href={pathname || "/"} locale={locale === "pt" ? "en" : "pt"}
             className="rounded border border-surface-2 px-2 py-1 text-xs text-text-muted hover:text-text">
             {locale === "pt" ? "EN" : "PT"}
           </Link>

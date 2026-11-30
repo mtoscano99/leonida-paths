@@ -202,5 +202,12 @@
     "terms": "Termos",
     "privacy": "Privacidade",
     "madeBy": "Feito por fãs, para fãs."
+  },
+  "mapPage": {
+    "title": "Mapa de ramificações",
+    "subtitle": "Toda a campanha em um mapa só: cada missão, cada escolha documentada e o que ela muda — na hora e mais adiante.",
+    "step1": "Clique numa missão para centralizar e ver as escolhas dela.",
+    "step2": "Clique numa escolha para ver a consequência imediata, o que muda adiante, a fonte e o nível de confiança.",
+    "step3": "Sua seleção também alimenta o simulador: o mapa mostra o caminho que você marcou."
   }
 }
