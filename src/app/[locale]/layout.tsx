@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Bebas_Neue, Inter, Pacifico } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
@@ -38,10 +39,11 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!(routing.locales as readonly string[]).includes(locale)) notFound();
+  const messages = await getMessages();
   return (
     <html lang={locale === "pt" ? "pt-BR" : "en"} className={`${anton.variable} ${bebas.variable} ${inter.variable} ${pacifico.variable}`}>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <Providers>
             <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface-2 focus:px-4 focus:py-2">Pular para o conteúdo</a>
             <Header />
